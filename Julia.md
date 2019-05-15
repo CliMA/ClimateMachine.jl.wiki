@@ -1,4 +1,4 @@
-# Getting started with Julia
+# Julia basics
 
 ## Installation/setting up
 Download the latest version from https://julialang.org/downloads/
