@@ -26,6 +26,8 @@ See http://docs.junolab.org/latest/man/installation/
 
 ### Installing packages
 
+Julia comes with a built-in package manager (known as Pkg). At the REPL you can use `]` to enter "pkg mode". New packages can be added with the `add _PackageName_` command. See the [Pkg docs](https://docs.julialang.org/en/v1/stdlib/Pkg/index.html) for more information.
+
 ### Getting help
 
 - the #julia-primer channel on CliMA Slack
