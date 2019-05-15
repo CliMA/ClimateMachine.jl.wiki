@@ -15,6 +15,11 @@ The REPL (read-evaluate-print loop) is the basic command line interactive interf
 
 ## Getting started
 
+### Getting help
+
+- the #julia-primer channel on CliMA Slack
+- https://discourse.julialang.org/ / JuliaLang Slack (https://slackinvite.julialang.org/)
+
 ## Workflow tips
 
 ### Use projects
