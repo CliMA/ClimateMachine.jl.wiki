@@ -1,17 +1,25 @@
 # Getting started with Julia
 
 ## Installation/setting up
-Download from https://julialang.org/downloads/
+Download the latest version from https://julialang.org/downloads/
 
 ### REPL
 The REPL (read-evaluate-print loop) is the basic command line interactive interface. You will typically want to add the `julia` executable to your path.
  - on Mac it is by default located in `/Applications/Julia-1.1.app/Contents/Resources/julia/bin`
 
-### VSCode
+### Visual Studio Code
+Visual Studio Code (vscode) is a popular cross-language editor.
+
+1. Download from https://code.visualstudio.com/
+2. Install the [`julia-vscode` extension](https://github.com/JuliaEditorSupport/julia-vscode)
 
 ### Atom
+Atom is a popular cross-language editor, Juno is the Julia integration for Atom.
+
+See http://docs.junolab.org/latest/man/installation/
 
 ### Jupyter
+
 
 ## Getting started
 
