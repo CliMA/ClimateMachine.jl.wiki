@@ -20,8 +20,11 @@ See http://docs.junolab.org/latest/man/installation/
 
 ### Jupyter
 
+[Jupyter](https://jupyter.org/) is a web-based interactive environment that allows interleaving text, math, code and output in a notebook format. To use with Julia, install the [IJulia.jl](https://github.com/JuliaLang/IJulia.jl) package (see [Installing packages](#installing-packages) (the Julia backend for Jupyter).
 
 ## Getting started
+
+### Installing packages
 
 ### Getting help
 
