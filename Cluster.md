@@ -10,7 +10,7 @@ Host login.hpc.caltech.edu
   ControlPath ~/.ssh/master-%r@%h:%p
 ```
 
-# To use Julia with GPU 
+## GPU 
 
 To get an interactive session for 2 hours
 ```
