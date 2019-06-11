@@ -10,11 +10,16 @@ Host login.hpc.caltech.edu
   ControlPath ~/.ssh/master-%r@%h:%p
 ```
 
-## GPU 
+## Interactive sessions 
 
-To get an interactive session for 2 hours
+To get an interactive session with a GPU for 2 hours
 ```
 srun --pty -t 02:00:00 -n 1 -N 1 --gres gpu:1 /bin/bash -l
 ```
+Once the session has started, you should
+```
+unset SLURM_STEP_ID
+```
+if using Julia with MPI.
 
-Note that you'll also need to download the 1.2 prerelease of Julia from https://julialang.org/downloads/
+Note that if you want to use GPUs, you should use the 1.2 prerelease of Julia from https://julialang.org/downloads/
