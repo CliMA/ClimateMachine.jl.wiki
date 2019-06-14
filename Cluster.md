@@ -23,3 +23,21 @@ unset SLURM_STEP_ID
 if using Julia with MPI.
 
 Note that if you want to use GPUs, you should use the 1.2 prerelease of Julia from https://julialang.org/downloads/
+
+## Sample `sbatch` script
+
+```
+#!/bin/bash
+
+#SBATCH --time=1:00:00     # walltime
+#SBATCH --nodes=1          # number of nodes
+#SBATCH --mem-per-cpu=4G   # memory per CPU core
+
+set -euo pipefail # kill the job if anything fails
+set -x # echo script
+
+module load julia/1.1
+
+julia --project 'using Pkg; Pkg.instantiate(); Pkg.precompile()'
+julia --project myscript.jl
+```
