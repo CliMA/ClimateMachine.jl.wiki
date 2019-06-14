@@ -36,8 +36,10 @@ Note that if you want to use GPUs, you should use the 1.2 prerelease of Julia fr
 set -euo pipefail # kill the job if anything fails
 set -x # echo script
 
-module load julia/1.1
+module load julia/1.1.0
 
-julia --project 'using Pkg; Pkg.instantiate(); Pkg.precompile()'
+julia --project -e 'using Pkg; Pkg.instantiate(); Pkg.API.precompile()'
 julia --project myscript.jl
 ```
+
+Note: this is for serial jobs only, parallel tasks at present require a more involved setup to prevent concurrent memory access at the precompile/instantiation stage.
