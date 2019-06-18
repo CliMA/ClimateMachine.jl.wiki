@@ -43,3 +43,11 @@ julia --project myscript.jl
 ```
 
 Note: this is for serial jobs only, parallel tasks at present require a more involved setup to prevent concurrent memory access at the precompile/instantiation stage.
+
+# Multiple GPU jobs
+
+```
+#SBATCH --nodes=2            # number of nodes
+#SBATCH --gres=gpu:4         # number of GPUs per node (max is 4)
+#SBATCH --tasks-per-node=4   # 1 task/GPU
+```
