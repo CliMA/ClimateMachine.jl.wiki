@@ -10,6 +10,48 @@ Host login.hpc.caltech.edu
   ControlPath ~/.ssh/master-%r@%h:%p
 ```
 
+## Use with a password manager
+
+Unfortunately the HPC cluster doesn't support passwordless login via public/private keys due to the 2FA requirement. However combined with the trick above, you can integrate it with your password manager (such as LastPass)
+
+1. Install the command line utility for your password manager (`lastpass-cli` for LastPass)
+  - figure out how to query it for your Caltech password (e.g. `lpass show --color=never --password caltech.edu` for LastPass).
+2. (if on a Mac) install `util=linux` from homebrew
+
+3. Make sure `~/bin` is in your PATH environment
+  - if not, add `export PATH="$PATH:$HOME/bin"` to your `~/.profile`/`~/.bashrc` file.
+4. Create the following files:
+  - `~/bin/sshhpc`:
+```
+#! /usr/bin/env bash
+set -euo pipefail
+
+export DISPLAY=dummy
+export SSH_ASKPASS=~/bin/sshhpc-password
+export HPCPASS=`lpass show --color=never --password caltech.edu` # or whatever query string you use
+
+rm -f ~/.nextprompt
+
+# for macOS
+/usr/local/opt/util-linux/bin/setsid ssh login.hpc.caltech.edu -fN
+# for Linux
+#setsid ssh hpc.caltech.edu -fN
+```
+
+  - `~/bin/sshhpc-password`:
+```
+#! /usr/bin/env bash
+if [ -f ~/.nextprompt ]; then
+    echo 1
+    rm ~/.nextprompt
+else
+    echo "$HPCPASS"
+    touch ~/.nextprompt
+fi
+```
+
+Now you can run `sshhpc` which will start up a background ssh session, prompting for your password manager password and 2FA token. Subsequent calls to `ssh login.hpc.caltech.edu` should work without any prompts.
+
 ## Interactive sessions 
 
 To get an interactive session with a GPU for 2 hours
