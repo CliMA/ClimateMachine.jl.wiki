@@ -16,7 +16,7 @@ Unfortunately the HPC cluster doesn't support passwordless login via public/priv
 
 1. Install the command line utility for your password manager (`lastpass-cli` for LastPass)
   - figure out how to query it for your Caltech password (e.g. `lpass show --color=never --password caltech.edu` for LastPass).
-2. (if on a Mac) install `util=linux` from homebrew
+2. (if on a Mac) install `util-linux` from homebrew
 
 3. Make sure `~/bin` is in your PATH environment
   - if not, add `export PATH="$PATH:$HOME/bin"` to your `~/.profile`/`~/.bashrc` file.
