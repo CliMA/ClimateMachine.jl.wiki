@@ -10,6 +10,20 @@ Host login.hpc.caltech.edu
   ControlPath ~/.ssh/master-%r@%h:%p
 ```
 
+## Connecting from outside Caltech
+
+Access to the HPC Cluster is blocked from outside Caltech: to connect you can either 
+1. use the [Caltech VPN](https://www.imss.caltech.edu/help/vpn), or 
+2. tunnel via the [Caltech Unix Cluster](https://www.imss.caltech.edu/node/321): add the following to your `~/.ssh/config`:
+```
+Match host login.hpc.caltech.edu !exec "nc -z login.hpc.caltech.edu 22"
+  ProxyJump ssh.caltech.edu
+
+Host ssh.caltech.edu
+  User <caltech username>
+```
+This experience can be further improved by adding your public key to the `ssh.caltech.edu`.
+
 ## Use with a password manager
 
 Unfortunately the HPC cluster doesn't support passwordless login via public/private keys due to the 2FA requirement. However combined with the trick above, you can integrate it with your password manager (such as LastPass)
