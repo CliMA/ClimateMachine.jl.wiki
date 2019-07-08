@@ -105,7 +105,24 @@ Note: this is for serial jobs only, parallel tasks at present require a more inv
 # Multiple GPU jobs
 
 ```
-#SBATCH --nodes=2            # number of nodes
-#SBATCH --gres=gpu:4         # number of GPUs per node (max is 4)
-#SBATCH --tasks-per-node=4   # 1 task/GPU
+#!/bin/bash                                                                                                                    
+
+#SBATCH --job-name=my-job                                                                                      
+#SBATCH --nodes=1                                                                                                           
+#SBATCH --gres=gpu:2                                                                                                           
+#SBATCH --tasks-per-node=2                                                                                                     
+#SBATCH --time=00:30:00                                                                                                        
+
+#SBATCH --mail-user=user@caltech.edu                                                                                        
+#SBATCH --mail-type=ALL                                                                                                        
+#SBATCH --output=myjob-output.out                                                                                        
+
+set -euo pipefail # kill the job if anything fails                                                                             
+
+module load mpich/3.2.1 cmake/3.10.2 cuda/9.1
+
+julia-1.2.0 --project=$CLIMA_HOME/env/gpu -e 'using Pkg; Pkg.instantiate(); Pkg.API.p\
+recompile()'
+
+mpiexec julia-1.2.0 --project=$CLIMA_HOME/env/gpu $CLIMA_HOME/YOUR-TEST-DRIVER.jl
 ```
