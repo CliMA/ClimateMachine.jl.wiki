@@ -26,9 +26,9 @@ This experience can be further improved by adding your public key to the `ssh.ca
 
 ## Use with a password manager
 
-Unfortunately the HPC cluster doesn't support passwordless login via public/private keys due to the 2FA requirement. However combined with the trick above, you can integrate it with your password manager (such as LastPass)
+Unfortunately, the HPC cluster doesn't support passwordless login via public/private keys due to the 2FA requirement. However combined with the trick above, you can integrate it with your password manager (such as LastPass)
 
-1. Install the command line utility for your password manager (`lastpass-cli` for LastPass)
+1. Install the command-line utility for your password manager (`lastpass-cli` for LastPass)
   - figure out how to query it for your Caltech password (e.g. `lpass show --color=never --password caltech.edu` for LastPass).
 2. (if on a Mac) install `util-linux` from homebrew
 
@@ -92,7 +92,7 @@ Note that if you want to use GPUs, you should use the 1.2 prerelease of Julia fr
 set -euo pipefail # kill the job if anything fails
 set -x # echo script
 
-module load julia/1.1.0 cmake/3.10.2 mpich/3.2.1
+module load julia cmake/3.10.2 mpich/3.2.1
 
 # run instantiate/precompile serial
 julia --project -e 'using Pkg; Pkg.instantiate(); Pkg.API.precompile()'
