@@ -78,7 +78,10 @@ unset SLURM_STEP_ID
 ```
 if using Julia with MPI.
 
-Note that if you want to use GPUs, you should use the 1.2 prerelease of Julia from https://julialang.org/downloads/
+Note that you need Julia 1.3 or higher. You can:
+```
+module load julia
+```
 
 ## Sample `sbatch` script
 
