@@ -1,6 +1,5 @@
 # MPI error on GPU execution on the Caltech GPU cluster ([See CLIMA WIKI](https://github.com/climate-machine/CLIMA/wiki/Cluster)):
 
-Executing
 ```julia --project=$CLIMA_HOME/env/gpu ./test/DGmethods/compressible_Navier_Stokes/rtb_visc.jl ```
 
 may return the error below:
