@@ -1,5 +1,6 @@
 # MPI error on GPU execution on the Caltech GPU cluster ([See CLIMA WIKI](https://github.com/climate-machine/CLIMA/wiki/Cluster)):
 
+Executing
 ```julia --project=$CLIMA_HOME/env/gpu ./test/DGmethods/compressible_Navier_Stokes/rtb_visc.jl ```
 
 may return the error below:
@@ -36,7 +37,6 @@ Please configure as appropriate and try again.
 
 When using OpenMPI, upon ```build MPI``` in julia, some of the cluster nodes may return
 
-Executing
 ```ERROR: LoadError: LoadError: could not open file ~/.julia/packages/MPI/hcbnk/deps/consts.jl```
 
 ## Solution: 
