@@ -42,7 +42,5 @@ Executing
 
 ## Solution: 
 
-```
-1. make sure all modules are up to date 
-2. module load cuda/10.0 openmpi/4.0.1_cuda-10.0
-3. export JULIA_MPI_PATH=/central/software/OpenMPI/4.0.1  (some nodes delete this, so needs to be reset) ```
+1. make sure all modules are up to date, especially ```module load cuda/10.0``` and ```openmpi/4.0.1_cuda-10.0```
+2. export ```JULIA_MPI_PATH=/central/software/OpenMPI/4.0.1```  (some nodes delete this, so needs to be reset) 
