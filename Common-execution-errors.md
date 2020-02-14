@@ -31,3 +31,18 @@ Please configure as appropriate and try again.
 ***    and potentially your MPI job)
 ```
 ## Solution: [see here](https://github.com/climate-machine/CLIMA/wiki/Cluster#interactive-sessions)
+
+
+# Building MPI on the Caltech GPU cluster
+
+When using OpenMPI, upon ```build MPI``` in julia, some of the cluster nodes may return
+
+Executing
+```ERROR: LoadError: LoadError: could not open file ~/.julia/packages/MPI/hcbnk/deps/consts.jl```
+
+## Solution: 
+
+```
+1. make sure all modules are up to date 
+2. module load cuda/10.0 openmpi/4.0.1_cuda-10.0
+3. export JULIA_MPI_PATH=/central/software/OpenMPI/4.0.1  (some nodes delete this, so needs to be reset) ```
