@@ -62,8 +62,8 @@ else
     echo "$HPCPASS"
     touch ~/.nextprompt
 fi
-5. Make `sshpc` and `sshpc-password` executable with `chmod +x <filepath>`.
 ```
+5. Make `sshpc` and `sshpc-password` executable with `chmod +x <filepath>`.
 
 Now you can run `sshhpc` which will start up a background ssh session, prompting for your password manager password and 2FA token. Subsequent calls to `ssh login.hpc.caltech.edu` should work without any prompts.
 
