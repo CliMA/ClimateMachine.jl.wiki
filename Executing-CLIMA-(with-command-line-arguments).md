@@ -19,13 +19,13 @@ Or, running specific unit tests:
 `julia --project test/runtests.jl Common`
 
 Some examples:
-*  `Dycoms` without `vtk` output:
+*  `Dycoms` without `vtk` output but with with `diagnostics`, with `updates` at every 30 seconds of wall-clock time:
 
-    `julia --project ./experiments/Atmos_LES/dycoms.jl --diagnostics-interval 10000 --output-dir="PATH/TO/YOUR/OUTPUT/DIR/" --update-interval 10000`
+    `julia --project ./experiments/Atmos_LES/dycoms.jl --enable-diagnostics --diagnostics-interval 10000 --output-dir="PATH/TO/YOUR/OUTPUT/DIR/" --update-interval 30`
 
 * `RTB` with `vtk` output and no diagnostics:
 
-   `julia --project ./experiments/Atmos_LES/risingbubble.jl --disable-diagnostics --enable-vtk --vtk-int\
+   `julia --project ./experiments/Atmos_LES/risingbubble.jl --enable-vtk --vtk-int\
 erval 1000 --output-dir="PATH/TO/YOUR/OUTPUT/DIR/" --update-interval 1000`
 
 
