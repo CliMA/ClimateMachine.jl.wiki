@@ -7,10 +7,10 @@ where the available options are:
                  [--disable-gpu] 
                  [--mpi-knows-cuda] 
                  [--no-show-updates] 
-                 [--update-interval UPDATE-INTERVAL]
+                 [--update-interval UPDATE-INTERVAL-IN-WALLCLOCK-SECONDS] 
                  [--disable-diagnostics]
-                 [--diagnostics-interval DIAGNOSTICS-INTERVAL]
-                 [--enable-vtk] [--vtk-interval VTK-INTERVAL]
+                 [--diagnostics-interval DIAGNOSTICS-INTERVAL-IN-NUMBER-OF-TIMESTEPS]
+                 [--enable-vtk] [--vtk-interval VTK-INTERVAL-IN-NUMBER-OF-TIMESTEPS]
                  [--log-level LOG-LEVEL] [--output-dir OUTPUT-DIR]
                  [--integration-testing]
 
