@@ -8,7 +8,7 @@ where the available options are:
                  [--mpi-knows-cuda] 
                  [--no-show-updates] 
                  [--update-interval UPDATE-INTERVAL-IN-WALLCLOCK-SECONDS] 
-                 [--disable-diagnostics]
+                 [--enable-diagnostics]
                  [--diagnostics-interval DIAGNOSTICS-INTERVAL-IN-NUMBER-OF-TIMESTEPS]
                  [--enable-vtk] [--vtk-interval VTK-INTERVAL-IN-NUMBER-OF-TIMESTEPS]
                  [--log-level LOG-LEVEL] [--output-dir OUTPUT-DIR]
