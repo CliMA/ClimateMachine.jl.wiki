@@ -14,6 +14,9 @@ where the available options are:
                  [--log-level LOG-LEVEL] [--output-dir OUTPUT-DIR]
                  [--integration-testing]
 
+Or, running specific unit tests:
+
+`julia --project test/runtests.jl Common`
 
 Some examples:
 *  `Dycoms` without `vtk` output:
