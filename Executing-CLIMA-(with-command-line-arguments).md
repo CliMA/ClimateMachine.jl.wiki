@@ -21,6 +21,7 @@ Or, running specific unit tests:
 Open `src/Driver/Driver.jl` to see where these are parsed. 
 
 Some examples:
+We use `Dycoms` to demonstrate usage of the diagnostics module. Note that the specification (i.e. the default diagnostic configuration is specified in the experiment file `dycoms.jl` itself)
 *  `Dycoms` without `vtk` output but with with `diagnostics` at every 10000 timesteps, with `updates` at every 30 seconds of wall-clock time:
 
     `julia --project ./experiments/Atmos_LES/dycoms.jl --enable-diagnostics --diagnostics-interval 10000 --output-dir="PATH/TO/YOUR/OUTPUT/DIR/" --update-interval 30`
