@@ -21,14 +21,14 @@ Or, running specific unit tests:
 Open `src/Driver/Driver.jl` to see where these are parsed. 
 
 Some examples:
-*  `Dycoms` without `vtk` output but with with `diagnostics`, with `updates` at every 30 seconds of wall-clock time:
+*  `Dycoms` without `vtk` output but with with `diagnostics` at every 10000 timesteps, with `updates` at every 30 seconds of wall-clock time:
 
     `julia --project ./experiments/Atmos_LES/dycoms.jl --enable-diagnostics --diagnostics-interval 10000 --output-dir="PATH/TO/YOUR/OUTPUT/DIR/" --update-interval 30`
 
-* `RTB` with `vtk` output and no diagnostics:
+* `RTB` with `vtk` output at every 1000 timesteps and no diagnostics, updates at every 30 wall-clock seconds:
 
    `julia --project ./experiments/Atmos_LES/risingbubble.jl --enable-vtk --vtk-int\
-erval 1000 --output-dir="PATH/TO/YOUR/OUTPUT/DIR/" --update-interval 1000`
+erval 1000 --output-dir="PATH/TO/YOUR/OUTPUT/DIR/" --update-interval 30`
 
 
 **NOTICE**: Clima will create the `OUTPUT/DIR/` if it does not exist yet.
