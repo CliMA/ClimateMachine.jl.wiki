@@ -18,7 +18,7 @@ Or, running specific unit tests:
 
 `julia --project test/runtests.jl Common`
 
-See `src/Driver/Driver.jl` to see where these are parsed. 
+Open `src/Driver/Driver.jl` to see where these are parsed. 
 
 Some examples:
 *  `Dycoms` without `vtk` output but with with `diagnostics`, with `updates` at every 30 seconds of wall-clock time:
