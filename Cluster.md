@@ -81,10 +81,12 @@ if using Julia with MPI.
 
 Note that you need Julia 1.3 or higher. 
 v1.3.1 is currently the highest supported version. 
+
 You can:
 ```
 module load julia/1.3
 ```
+(Caution: `module load julia` is linked to Julia v1.4 on the central-cluster)
 
 ## Sample `sbatch` script
 
