@@ -100,7 +100,8 @@ module load julia/1.3
 set -euo pipefail # kill the job if anything fails
 set -x # echo script
 
-module load julia openmpi/4.0.1
+module load julia/1.3.1
+module load openmpi/4.0.1
 
 # run instantiate/precompile serial
 julia --project -e 'using Pkg; Pkg.instantiate(); Pkg.API.precompile()'
@@ -127,7 +128,7 @@ Note: this is for serial jobs only, parallel tasks at present require a more inv
 
 set -euo pipefail # kill the job if anything fails                                                                             
 
-module load julia
+module load julia/1.3.1
 module load cuda/10.0 openmpi/4.0.1_cuda-10.0
 
 julia --project=$CLIMA_HOME -e 'using Pkg; Pkg.instantiate(); Pkg.API.p\
