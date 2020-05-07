@@ -129,10 +129,10 @@ Note: this is for serial jobs only, parallel tasks at present require a more inv
 set -euo pipefail # kill the job if anything fails                                                                             
 
 module load julia/1.3.1
-module load cuda/10.0 openmpi/4.0.1_cuda-10.0
+module load cuda/10.0 openmpi/4.0.3_cuda-10.0   #for CUDA-aware MPI when available
 
 julia --project=$CLIMA_HOME -e 'using Pkg; Pkg.instantiate(); Pkg.API.p\
 recompile()'
 
-mpiexec julia --project=$CLIMA_HOME $CLIMA_HOME/YOUR-TEST-DRIVER.jl
+mpirun -np 2 julia --project=$CLIMA_HOME $CLIMA_HOME/YOUR-TEST-DRIVER.jl
 ```
