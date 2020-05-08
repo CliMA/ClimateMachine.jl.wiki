@@ -1,4 +1,9 @@
-# Caltech HPC cluster
+# Getting set up
+
+1. St up multifactor Duo access via the [Caltech Helpdesk](https://help.caltech.edu/) ( IMSS > Information Security > Duo Request ).
+2. Get added to our HPC account: contact Simon Byrne.
+
+# Tips
 
 ## Enable sharing of SSH sessions
 This lets SSH reuse existing connections: you only need to enter password and token once, and while that session stays connected, subsequent sessions can reuse the same connection.
