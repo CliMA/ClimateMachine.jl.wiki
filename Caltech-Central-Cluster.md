@@ -3,6 +3,10 @@
 1. St up multifactor Duo access via the [Caltech Helpdesk](https://help.caltech.edu/) ( IMSS > Information Security > Duo Request ).
 2. Get added to our HPC account: contact Simon Byrne.
 
+# Using the cluster
+
+See www.hpc.caltech.edu/documentation/
+
 # Tips
 
 ## Enable sharing of SSH sessions
