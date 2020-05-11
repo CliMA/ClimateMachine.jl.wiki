@@ -1,7 +1,8 @@
 # Getting set up
 
-1. St up multifactor Duo access via the [Caltech Helpdesk](https://help.caltech.edu/)
-    * IMSS > Information Security > Duo Request
+1. Set up multifactor Duo access via the [Caltech Helpdesk](https://help.caltech.edu/)
+    * IMSS > Information Security > Duo Request (Cell phone app)
+    * IMSS > Information Security > Duo Request (Hardware Yubikey token)
 2. Get added to our HPC account: contact Simon Byrne.
 
 # Using the cluster
