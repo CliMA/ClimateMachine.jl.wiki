@@ -5,7 +5,9 @@
     * IMSS > Information Security > Duo Request (Hardware Yubikey token)
 2. Get added to our HPC account: contact Simon Byrne.
 
-# Using the cluster
+[Login to the cluster](http://www.hpc.caltech.edu/documentation/faq/how-do-i-login-cluster)
+
+# Cluster Documentation
 
 See www.hpc.caltech.edu/documentation/
 
