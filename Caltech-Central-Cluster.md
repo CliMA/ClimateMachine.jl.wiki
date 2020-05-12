@@ -5,7 +5,24 @@
     * IMSS > Information Security > Duo Request (Hardware Yubikey token)
 2. Get added to our HPC account: contact Simon Byrne.
 
-[Login to the cluster](http://www.hpc.caltech.edu/documentation/faq/how-do-i-login-cluster)
+The cluster Login node is on Caltech's private network, and can only be accessed through a VPN connection to Caltech's network or through a [SSH jump host](https://en.wikipedia.org/wiki/Jump_server):
+
+Steps:
+* VPN
+    * Connect to Caltech VPN
+    * ssh (user)@login.hpc.caltech.edu
+    * Password: (user password)
+    * 2FA authentication
+    * HPC login node
+* SSH 
+    * ssh (user)@ssh.caltech.edu
+    * Password: <user password>
+    * ssh (user)@login.hpc.caltech.edu
+    * Password: (user password)
+    * 2FA authentication
+    * HPC login node
+
+For more information regarding cluster login, consult the [Caltech HPC doucmentation](http://www.hpc.caltech.edu/documentation/faq/how-do-i-login-cluster).
 
 # Cluster Documentation
 
