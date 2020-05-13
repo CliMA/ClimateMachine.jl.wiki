@@ -118,51 +118,47 @@ module load julia/1.3
 ```
 (Caution: `module load julia` is linked to Julia v1.4 on the central-cluster)
 
-## Sample `sbatch` script
+## Sample `sbatch` scripts
 
+### CPU only
 ```
 #!/bin/bash
 
-#SBATCH --time=1:00:00     # walltime
 #SBATCH --nodes=1          # number of nodes
-#SBATCH --mem-per-cpu=4G   # memory per CPU core
+#SBATCH --tasks-per-node=2
+#SBATCH --time=1:00:00     # walltime
 
 set -euo pipefail # kill the job if anything fails
 set -x # echo script
 
-module load julia/1.3.1
-module load openmpi/4.0.1
+module purge
+module load julia/1.3.1 openmpi/4.0.1
+export JULIA_MPI_BINARY=system
 
 # run instantiate/precompile serial
-julia --project -e 'using Pkg; Pkg.instantiate(); Pkg.API.precompile()'
-# run parallel jobs
+julia --project -e 'using Pkg; Pkg.instantiate(); Pkg.build(); Pkg.precompile()'
 mpiexec julia --project myscript.jl
 ```
 
-Note: this is for serial jobs only, parallel tasks at present require a more involved setup to prevent concurrent memory access at the precompile/instantiation stage.
+If starting multiple jobs, then move the instantiate/build/precompile to a separate job, and add the other jobs as dependencies by passing the `--dependency=afterok:<jobid>` argument to `sbatch`.
 
-# Multiple GPU jobs
+### GPU
 
 ```
 #!/bin/bash                                                                                                                    
 
-#SBATCH --job-name=my-job                                                                                      
-#SBATCH --nodes=1                                                                                                           
-#SBATCH --gres=gpu:2                                                                                                           
-#SBATCH --tasks-per-node=2                                                                                                     
-#SBATCH --time=00:30:00                                                                                                        
-
-#SBATCH --mail-user=user@caltech.edu                                                                                        
-#SBATCH --mail-type=ALL                                                                                                        
-#SBATCH --output=myjob-output.out                                                                                        
+#SBATCH --nodes=1
+#SBATCH --tasks-per-node=2
+#SBATCH --gres=gpu:2  # GPUs per node
+#SBATCH --time=01:00:00
 
 set -euo pipefail # kill the job if anything fails                                                                             
+set -x # echo script
 
-module load julia/1.3.1
-module load cuda/10.0 openmpi/4.0.3_cuda-10.0   #for CUDA-aware MPI when available
+module purge
+module load julia/1.3.1 cuda/10.0 openmpi/4.0.3_cuda-10.0 # CUDA-aware MPI
+export JULIA_MPI_BINARY=system
 
-julia --project=$CLIMA_HOME -e 'using Pkg; Pkg.instantiate(); Pkg.API.p\
-recompile()'
-
-mpirun -np 2 julia --project=$CLIMA_HOME $CLIMA_HOME/YOUR-TEST-DRIVER.jl
+julia --project -e 'using Pkg; Pkg.instantiate(); Pkg.build(); Pkg.precompile()'
+mpiexec julia --project myscript.jl
 ```
