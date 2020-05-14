@@ -14,7 +14,7 @@ module load spectrum_mpi/10.3.0.00rtm0
 
 ### Setting up
 ```
-export HOME2 = /nobackup/users/`whoami`/
+export HOME2 = /nobackup/users/`whoami`
 cd ${HOME2}
 git clone https://github.com/CliMA/ClimateMachine.jl ClimateMachine
 ```
