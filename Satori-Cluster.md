@@ -35,8 +35,9 @@ module purge > /dev/null 2>&1
 
 module use /home/cnh/modules 
 module load spack git
+module load gcc/8.3.0 # to get libquadmath
 module load julia/1.3.0 cuda/10.2
-module load spectrum_mpi/10.3.0.00rtm0
+module load spectrum_mpi/10.3.0.00rtm0 # TODO: Investigage openmpi-pmi-cuda
 
 export HOME2=/nobackup/users/`whoami`/
 
