@@ -47,6 +47,13 @@ module load spectrum_mpi/10.3.0.00rtm0 # TODO: Investigate openmpi-pmi-cuda
 ```
 
 ### Julia specific configuration
+Set `JULIA_PROJECT` to be the directory to which you installed `ClimateMachine`. We use a separate depot (think global cache),
+if you plan to do many runs in parallel with different package configurations you might want to separate this out further, but
+be aware that separate caches lead to higher startup overhead.
+
+We turn of pre-compiled binaries for `MPI` and `CUDA`, so that we use the system installations. Lastly we allow Julia to use
+multiple threads, matching the number of CPUs per SLURM task. 
+
 ```sh
 export JULIA_PROJECT=${HOME2}/ClimateMachine
 export JULIA_DEPOT_PATH=${HOME2}/julia_depot
@@ -57,6 +64,9 @@ export JULIA_CUDA_USE_BINARYBUILDER=false
 export JULIA_NUM_THREADS=${SLURM_CPUS_PER_TASK}
 julia -e 'using Pkg; pkg"instantiate"; pkg"build MPI"; pkg"precompile"' > /dev/null 2>&1
 ```
+
+The last line primes the cache, by making sure that the project is instantiated and that `MPI.jl` picks up
+any changes to the environment.
 
 ### Launching experiment
 ```sh
