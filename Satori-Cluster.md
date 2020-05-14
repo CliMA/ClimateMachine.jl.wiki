@@ -5,7 +5,7 @@ ClimateMachine.jl on Satori. If you run into troubles or have questions contact 
 
 ## Installing ClimateMachine.jl on Satori
 
-```
+```sh
 export HOME2 = /nobackup/users/`whoami`
 cd ${HOME2}
 git clone https://github.com/CliMA/ClimateMachine.jl ClimateMachine
@@ -39,11 +39,11 @@ currently supported CUDA on Satori.
 # Clear the environment from any previously loaded modules
 module purge > /dev/null 2>&1
 
-module use /home/cnh/modules 
 module load spack
 module load gcc/8.3.0 # to get libquadmath
-module load julia/1.3.0 cuda/10.1
-module load spectrum_mpi/10.3.0.00rtm0 # TODO: Investigate openmpi-pmi-cuda
+module load julia/1.3.0
+module load cuda/10.1.243
+module load openmpi/3.1.4-pmi-cuda
 ```
 
 ### Julia specific configuration
@@ -62,17 +62,20 @@ export JULIA_MPI_BINARY=system
 export JULIA_CUDA_USE_BINARYBUILDER=false
 
 export JULIA_NUM_THREADS=${SLURM_CPUS_PER_TASK}
-julia -e 'using Pkg; pkg"instantiate"; pkg"build MPI"; pkg"precompile"' > /dev/null 2>&1
+
+julia -e 'using Pkg; pkg"instantiate"; pkg"build MPI"'
+julia -e 'using Pkg; pkg"precompile"'
 ```
 
-The last line primes the cache, by making sure that the project is instantiated and that `MPI.jl` picks up
-any changes to the environment.
+- `julia -e 'using Pkg; pkg"instantiate"; pkg"build MPI"'`: instantiates the project and makes sure that `MPI.jl` picks up any changes any changes to the environment.
+- `julia -e 'using Pkg; pkg"precompile"'` Precompiles the project so that the cache is not contended by the MPI ranks. Needs to be on it's own line, otherwise we might miss some packages.
 
 ### Launching experiment
+Set `EXPERIMENT` to the experiment you want to run. You can also add additional command line flags there.
+
 ```sh
 # Cleaning `CUDA_VISIBLE_DEVICES`
 # This is needed to take advantage of faster local CUDA-aware communication
-# Make sure that each rank uses the right GPU afterwards
 
 cat > launch.sh << EoF_s
 #! /bin/sh
@@ -81,8 +84,7 @@ exec \$*
 EoF_s
 chmod +x launch.sh
 
-EXPERIMENT=${HOME2}/ClimateMachine/experiments/AtmosLES/dycoms.jl
+EXPERIMENT=${HOME2}/ClimateMachine/experiments/AtmosLES/dycoms.jl --output-dir=${HOME2}/clima-${SLURM_JOB_ID}
 
-# Note this should use `srun --mpi` when using the OpenMPI module instead of Spectrum MPI
-mpiexec ./launch.sh julia ${EXPERIMENT} --output-dir=${HOME2}/clima-${SLURM_JOB_ID}
+srun --mpi=pmi2 ./launch.sh julia ${EXPERIMENT}
 ```
