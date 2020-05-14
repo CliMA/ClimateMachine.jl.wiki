@@ -30,13 +30,17 @@ in multiplies of 4.
 ```
 
 ### Modules
+Loading the necessary modules. We purge the previously loaded set of modules to prevent loading conflicts.
+Currently we use `spectrum_mpi` to use CUDA-aware MPI, that requires adding `/home/cnh/modules` to the load path.
+Julia 1.3 has an implicit dependency on GCC 8.3 so that we can load `libquadmath`, and CUDA 10.1 is the latest
+currently supported CUDA on Satori.
 
 ```sh
 # Clear the environment from any previously loaded modules
 module purge > /dev/null 2>&1
 
 module use /home/cnh/modules 
-module load spack git
+module load spack
 module load gcc/8.3.0 # to get libquadmath
 module load julia/1.3.0 cuda/10.1
 module load spectrum_mpi/10.3.0.00rtm0 # TODO: Investigate openmpi-pmi-cuda
@@ -51,7 +55,7 @@ export JULIA_MPI_BINARY=system
 export JULIA_CUDA_USE_BINARYBUILDER=false
 
 export JULIA_NUM_THREADS=${SLURM_CPUS_PER_TASK}
-julia -e 'using Pkg; pkg"instantiate"; pkg"build"; pkg"precompile"' > /dev/null 2>&1
+julia -e 'using Pkg; pkg"instantiate"; pkg"build MPI"; pkg"precompile"' > /dev/null 2>&1
 ```
 
 ### Launching experiment
