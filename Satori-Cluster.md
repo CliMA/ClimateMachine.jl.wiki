@@ -39,7 +39,7 @@ module load gcc/8.3.0 # to get libquadmath
 module load julia/1.3.0 cuda/10.2
 module load spectrum_mpi/10.3.0.00rtm0 # TODO: Investigate openmpi-pmi-cuda
 
-export HOME2=/nobackup/users/`whoami`/
+export HOME2=/nobackup/users/`whoami`
 
 export JULIA_PROJECT=${HOME2}/ClimateMachine
 export JULIA_DEPOT_PATH=${HOME2}/julia_depot
