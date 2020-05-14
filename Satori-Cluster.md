@@ -47,6 +47,8 @@ export JULIA_DEPOT_PATH=${HOME2}/julia_depot
 export JULIA_MPI_BINARY=system
 export JULIA_CUDA_USE_BINARYBUILDER=false
 
+export JULIA_NUM_THREADS=${SLURM_CPUS_PER_TASK}
+
 julia -e 'using Pkg; pkg"instantiate"; pkg"build"; pkg"precompile"' > /dev/null 2>&1
 
 # Cleaning `CUDA_VISIBLE_DEVICES`
