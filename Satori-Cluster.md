@@ -60,6 +60,7 @@ chmod +x launch.sh
 
 EXPERIMENT=${HOME2}/ClimateMachine/experiments/AtmosLES/dycoms.jl
 
-srun --mpi=pmi2 ./launch.sh julia ${EXPERIMENT} --output-dir=${HOME2}/clima-${SLURM_JOB_ID}
+# Note this should use `srun --mpi` when using the OpenMPI module instead of Spectrum MPI
+mpiexec ./launch.sh julia ${EXPERIMENT} --output-dir=${HOME2}/clima-${SLURM_JOB_ID}
 ```
 
