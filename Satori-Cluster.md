@@ -44,6 +44,7 @@ export JULIA_PROJECT=${HOME2}/ClimateMachine
 export JULIA_DEPOT=${HOME2}/julia_depot
 
 export JULIA_MPI_BINARY=system
+export JULIA_CUDA_USE_BINARYBUILDER=false
 
 julia -e 'using Pkg; pkg"instantiate"; pkg"build"; pkg"precompile"' > /dev/null 2>&1
 
