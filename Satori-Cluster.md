@@ -1,6 +1,7 @@
 # Running ClimateMachine.jl on MIT Satori
 
-- Contacts: @vchuravy & @christophernhill
+The Satori user documentation is available at https://mit-satori.github.io/ and the below focuses on running
+ClimateMachine.jl on Satori. If you run into troubles or have questions contact either @vchuravy or @christophernhill
 
 ### Modules
 
