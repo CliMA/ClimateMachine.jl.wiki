@@ -41,7 +41,7 @@ module load spectrum_mpi/10.3.0.00rtm0
 export HOME2=/nobackup/users/`whoami`/
 
 export JULIA_PROJECT=${HOME2}/ClimateMachine
-export JULIA_DEPOT=${HOME2}/julia_depot
+export JULIA_DEPOT_PATH=${HOME2}/julia_depot
 
 export JULIA_MPI_BINARY=system
 export JULIA_CUDA_USE_BINARYBUILDER=false
