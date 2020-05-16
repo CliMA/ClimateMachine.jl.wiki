@@ -15,15 +15,15 @@ git clone https://github.com/CliMA/ClimateMachine.jl ClimateMachine
 
 ### Requesting resources
 First we need to request resources from SLURM. Our configuration is to launch one MPI rank per available GPU.
-Satori has 4 GPUs per node, so we ask for 4 tasks per node. To scale up you can increase the number of tasks
-in multiplies of 4. 
+Satori has 4 GPUs per node, so we ask for 4 tasks per node. To scale up you can increase the number of nodes. We ask for `mem=0` to not hit the soft-limit on memory for large problem sizes.
 
 ```sh
 !/bin/bash
 # Begin SLURM Directives
 #SBATCH --job-name=ClimateMachine
 #SBATCH --time=30:00
-#SBATCH --ntasks=4
+#SBARCH --mem=0
+#SBATCH --nodes=1
 #SBATCH --ntasks-per-node=4 
 #SBATCH --gres="gpu:4" # GPUs per Node
 #SBATCH --cpus-per-task=4
@@ -31,7 +31,6 @@ in multiplies of 4.
 
 ### Modules
 Loading the necessary modules. We purge the previously loaded set of modules to prevent loading conflicts.
-Currently we use `spectrum_mpi` to use CUDA-aware MPI, that requires adding `/home/cnh/modules` to the load path.
 Julia 1.3 has an implicit dependency on GCC 8.3 so that we can load `libquadmath`, and CUDA 10.1 is the latest
 currently supported CUDA on Satori.
 
@@ -70,6 +69,8 @@ julia -e 'using Pkg; pkg"precompile"'
 - `julia -e 'using Pkg; pkg"instantiate"; pkg"build MPI"'`: instantiates the project and makes sure that `MPI.jl` picks up any changes any changes to the environment.
 - `julia -e 'using Pkg; pkg"precompile"'` Precompiles the project so that the cache is not contended by the MPI ranks. Needs to be on it's own line, otherwise we might miss some packages.
 
+You can comment these two lines out, if you are running many runs with the same configuration and MPI variant.
+
 ### Launching experiment
 Set `EXPERIMENT` to the experiment you want to run. You can also add additional command line flags there.
 
@@ -84,7 +85,7 @@ exec \$*
 EoF_s
 chmod +x launch.sh
 
-EXPERIMENT=${HOME2}/ClimateMachine/experiments/AtmosLES/dycoms.jl --output-dir=${HOME2}/clima-${SLURM_JOB_ID}
+EXPERIMENT="${HOME2}/ClimateMachine/experiments/AtmosLES/dycoms.jl --output-dir=${HOME2}/clima-${SLURM_JOB_ID}"
 
 srun --mpi=pmi2 ./launch.sh julia ${EXPERIMENT}
 ```
