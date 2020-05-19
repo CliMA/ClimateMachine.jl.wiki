@@ -1,4 +1,4 @@
-ClimaViz currently contain basic notebooks, which can be used/adapted for quick testing your output. There are two options for running notebooks on ClimaViz on a remote server and viewing them on your local machine. 
+VizCLIMA currently contain basic notebooks, which can be used/adapted for quick testing your output. There are two options for running notebooks on VizCLIMA on a remote server and viewing them on your local machine. 
 
 # 1. Caltech Cluster's OnDemand Environment
 -  set up your HPC environment as in [here](https://github.com/CliMA/ClimateMachine.jl/wiki/Caltech-Central-Cluster)
@@ -8,15 +8,14 @@ ClimaViz currently contain basic notebooks, which can be used/adapted for quick 
 - in this pipeline, we automated the process of aggregation and plotting [here](https://github.com/CliMA/ClimateMachine.jl/wiki/Automated-Pipeline)
 
 
-# 2. Running on Any Remote Server Using Local Browser
-
+# 2. Running on Any Remote Server Using a Local Browser
 - on both local and remote machines:
   * ensure JupyterLab is installed on both local and remote machines (check version of Python/Julia)
 
 - remote host:
   * git clone ClimateMachine.jl, install and run the model to generate data ([instructions](https://clima.github.io/ClimateMachine.jl/latest/GettingStarted/Installation/))
-  * git clone ClimaViz.jl
-  * ```cd ClimaViz.jl```
+  * git clone VizCLIMA.jl
+  * ```cd VizCLIMA.jl```
   * ```jupyter notebook --no-browser --port=XXXX```
 
 - local host:
