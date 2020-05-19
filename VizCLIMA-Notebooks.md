@@ -1,4 +1,4 @@
-VizCLIMA currently contain basic notebooks, which can be used/adapted for quick testing your output. There are two options for running notebooks on VizCLIMA on a remote server and viewing them on your local machine. 
+VizCLIMA currently contains basic notebooks, which can be used/adapted for quick testing of your output. There are two options for running notebooks on VizCLIMA on a remote server and viewing them on your local machine: 
 
 # 1. Caltech Cluster's OnDemand Environment
 -  set up your HPC environment as in [here](https://github.com/CliMA/ClimateMachine.jl/wiki/Caltech-Central-Cluster)
