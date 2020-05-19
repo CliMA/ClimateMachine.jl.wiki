@@ -21,5 +21,6 @@
   * you may get a prompt to authenticate using a token (printed when launched the notebook on the remote host), then you're good to go!  
 
 ## Available notebooks:
-- *As a test for Python 2.7-based LES and GCM notebooks, feel free to use this preliminary VizCLIMA branch: ```ln/GCM-basic-show``` after cloning* 
-- *A Julia-based notebook, coming out shortly ;)*
+- as a basic test for Python 2.7-based LES and GCM notebooks, feel free to use this preliminary VizCLIMA branch: ```ln/GCM-basic-show``` after cloning
+- a Julia-based notebook, coming out shortly ;)
+- *please contribute with your own notebooks!*
