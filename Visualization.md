@@ -5,10 +5,13 @@
 
 
 # Run ClimaViz on a Remote Server Using Local Browser
-- ensure jupyterlab is installed on both local and remote machines
-- download ClimateMachine.jl
-- download ClimaViz.jl
-- ```cd ClimaViz.jl```
-- ```remotehost$ jupyter notebook --no-browser --port=XXXX```
-- ```localhost$ ssh -N -f -L localhost:YYYY:localhost:XXXX remoteuser@remotehost```
+- on both local and remote machines:
+ - ensure jupyterlab is installed on both local and remote machines
+ - download ClimateMachine.jl
+ - download ClimaViz.jl
+ - ```cd ClimaViz.jl```
 
+- ```remotehost$ jupyter notebook --no-browser --port=XXXX```
+- ```localhost$ ssh -N -f -L YYYY:localhost:XXXX <remoteuser>@<remote-cluster-node>```
+- In your local browser type ```localhost:YYYY```
+- You may get a prompt to authenticate 
