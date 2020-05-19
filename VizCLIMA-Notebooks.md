@@ -10,7 +10,7 @@ VizCLIMA currently contains basic notebooks, which can be used/adapted for quick
 
 # 2. Running on Any Remote Server Using a Local Browser
 - on both local and remote machines:
-  * ensure JupyterLab is installed on both local and remote machines (check version of Python/Julia)
+  * ensure JupyterLab is installed on both local and remote machines (check version of Python/Julia and necessary packages for your notebook)
 
 - remote host:
   * git clone ClimateMachine.jl, install and run the model to generate data ([instructions](https://clima.github.io/ClimateMachine.jl/latest/GettingStarted/Installation/))
@@ -24,6 +24,6 @@ VizCLIMA currently contains basic notebooks, which can be used/adapted for quick
   * you may get a prompt to authenticate using a token (printed when launched the notebook on the remote host), then you're good to go!  
 
 ## Available notebooks:
-- as a basic test for Python 2.7-based LES and GCM notebooks (using xarray and iris, respectively), feel free to use this preliminary VizCLIMA branch: ```ln/GCM-basic-show``` after cloning
-- a Julia-based notebook, coming out shortly ;)
+- as a basic test for Python 2.7-based LES and GCM notebooks (using xarray and iris, respectively), feel free to use this preliminary VizCLIMA branch after cloning: ```ln/GCM-basic-show```
+- a Julia-based notebook coming out shortly ;)
 - *please contribute with your own notebooks!*
