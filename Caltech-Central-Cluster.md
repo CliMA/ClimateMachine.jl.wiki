@@ -132,7 +132,7 @@ set -euo pipefail # kill the job if anything fails
 set -x # echo script
 
 module purge
-module load julia/1.3.1 openmpi/4.0.1
+module load julia/1.3.1 hdf5/1.10.1 netcdf-c/4.6.1 openmpi/4.0.1
 export JULIA_MPI_BINARY=system
 
 # run instantiate/precompile serial
@@ -156,7 +156,7 @@ set -euo pipefail # kill the job if anything fails
 set -x # echo script
 
 module purge
-module load julia/1.3.1 cuda/10.0 openmpi/4.0.3_cuda-10.0 # CUDA-aware MPI
+module load julia/1.3.1 hdf5/1.10.1 netcdf-c/4.6.1 cuda/10.0 openmpi/4.0.3_cuda-10.0 # CUDA-aware MPI
 export JULIA_MPI_BINARY=system
 
 julia --project -e 'using Pkg; Pkg.instantiate(); Pkg.build(); Pkg.precompile()'
