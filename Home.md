@@ -1,1 +1,3 @@
-Welcome to the CLIMA wiki!
+Welcome to the ClimateMachine wiki! 
+
+
