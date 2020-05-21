@@ -45,14 +45,14 @@ echo 'Running '$CLIMA_RUNFILE''
 echo 'Storing output at '$CLIMA_OUTPUT
 echo ''
 
-# kill the job if anything fails
+# Kill the job if anything fails
 set -euo pipefail 
 
 # Set up environment for ClimateMachine run
 module load julia/1.3.0 
 module load cuda/10.0 openmpi/4.0.1_cuda-10.0 cmake/3.10.2
 
-# run climate model
+# Run climate model
 julia --project=$CLIMA_HOME -e 'using Pkg; Pkg.instantiate(); Pkg.API.precompile()'
 mpirun julia --project=$CLIMA_HOME $CLIMA_RUNFILE --diagnostics 10ssecs --monitor-courant-numbers 10ssecs --output-dir $CLIMA_NETCDF --checkpoint-at-end --checkpoint-dir $CLIMA_RESTART
 
@@ -60,6 +60,7 @@ mpirun julia --project=$CLIMA_HOME $CLIMA_RUNFILE --diagnostics 10ssecs --monito
 module unload julia/1.3.0
 module load julia/1.4.0
 
-# post-process output data from ClimateMachine
+# Post-process output data from ClimateMachine
 julia --project=$VIZCLIMA_HOME -e 'using Pkg; Pkg.instantiate(); Pkg.API.precompile()'
-julia --project=$VIZCLIMA_HOME $VIZCLIMA_LITERATE --input-file $VIZCLIMA_SCRIPT --output-dir $CLIMA_ANALYSIS --markdown```
+julia --project=$VIZCLIMA_HOME $VIZCLIMA_LITERATE --input-file $VIZCLIMA_SCRIPT --output-dir $CLIMA_ANALYSIS 
+```
