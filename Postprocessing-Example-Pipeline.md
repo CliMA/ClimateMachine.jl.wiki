@@ -1,6 +1,7 @@
 Below we provide an example SLURM shell script that ties together ``ClimateMachine.jl`` and ``VizCLIMA.jl`` for an end-to-end analysis pipeline.
 
-`#!/bin/bash
+```
+#!/bin/bash
 
 #SBATCH --nodes=1
 #SBATCH --job-name=les_bomex
@@ -9,7 +10,6 @@ Below we provide an example SLURM shell script that ties together ``ClimateMachi
 #SBATCH --gres=gpu:1
 #SBATCH --tasks-per-node=1
 #SBATCH --output=les_bomex.out
-#SBATCH --reservation=clima
 
 # Experiment variables
 USER='USERNAME'
@@ -62,5 +62,4 @@ module load julia/1.4.0
 
 # post-process output data from ClimateMachine
 julia --project=$VIZCLIMA_HOME -e 'using Pkg; Pkg.instantiate(); Pkg.API.precompile()'
-julia --project=$VIZCLIMA_HOME $VIZCLIMA_LITERATE --input-file $VIZCLIMA_SCRIPT --output-dir $CLIMA_ANALYSIS --markdown
-`
+julia --project=$VIZCLIMA_HOME $VIZCLIMA_LITERATE --input-file $VIZCLIMA_SCRIPT --output-dir $CLIMA_ANALYSIS --markdown```
