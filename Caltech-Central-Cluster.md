@@ -125,8 +125,8 @@ module load julia/1.3
 #!/bin/bash
 
 #SBATCH --nodes=1          # number of nodes
-#SBATCH --tasks-per-node=2 # number of mpi ranks per node
-#SBATCH --cpus-per-task=1  # number of parallel threads per rank
+#SBATCH --tasks-per-node=2 # number of MPI ranks per node
+#SBATCH --cpus-per-task=1  # number of CPU threads per MPI rank
 #SBATCH --time=1:00:00     # walltime
 
 set -euo pipefail # kill the job if anything fails
@@ -152,8 +152,8 @@ If starting multiple jobs, then move the instantiate/build/precompile to a separ
 #!/bin/bash                                                                                                                    
 
 #SBATCH --nodes=1
-#SBATCH --tasks-per-node=2 # number of mpi ranks per node
-#SBATCH --gres=gpu:2       # GPUs per node; should match tasks-per-node
+#SBATCH --tasks-per-node=2 # number of MPI ranks per node
+#SBATCH --gres=gpu:2       # GPUs per node; should equal tasks-per-node
 #SBATCH --time=01:00:00
 
 
