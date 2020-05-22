@@ -163,9 +163,9 @@ set -x # echo script
 module purge
 module load julia/1.3.1 hdf5/1.10.1 netcdf-c/4.6.1 cuda/10.0 openmpi/4.0.3_cuda-10.0 # CUDA-aware MPI
 
+export JULIA_NUM_THREADS=${SLURM_CPUS_PER_TASK:=1}
 export JULIA_MPI_BINARY=system
 export JULIA_CUDA_USE_BINARYBUILDER=false
-export JULIA_NUM_THREADS=${SLURM_CPUS_PER_TASK:=1}
 
 julia --project -e 'using Pkg; Pkg.instantiate(); Pkg.build()'
 julia --project -e 'using Pkg; Pkg.precompile()'
