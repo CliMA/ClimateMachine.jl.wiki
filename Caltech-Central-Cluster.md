@@ -125,7 +125,8 @@ module load julia/1.3
 #!/bin/bash
 
 #SBATCH --nodes=1          # number of nodes
-#SBATCH --tasks-per-node=2
+#SBATCH --tasks-per-node=2 # number of mpi ranks per node
+#SBATCH --cpus-per-task=1  # number of parallel threads per rank
 #SBATCH --time=1:00:00     # walltime
 
 set -euo pipefail # kill the job if anything fails
@@ -151,10 +152,10 @@ If starting multiple jobs, then move the instantiate/build/precompile to a separ
 #!/bin/bash                                                                                                                    
 
 #SBATCH --nodes=1
-#SBATCH --tasks-per-node=2
-#SBATCH --gres=gpu:2  # GPUs per node
+#SBATCH --tasks-per-node=2 # number of mpi ranks per node
+#SBATCH --gres=gpu:2       # GPUs per node; should match tasks-per-node
 #SBATCH --time=01:00:00
-#SBATCH --cpus-per-task=1
+
 
 set -euo pipefail # kill the job if anything fails                                                                             
 set -x # echo script
@@ -164,7 +165,7 @@ module load julia/1.3.1 hdf5/1.10.1 netcdf-c/4.6.1 cuda/10.0 openmpi/4.0.3_cuda-
 
 export JULIA_MPI_BINARY=system
 export JULIA_CUDA_USE_BINARYBUILDER=false
-export JULIA_NUM_THREADS=${SLURM_CPUS_PER_TASK}
+export JULIA_NUM_THREADS=${SLURM_CPUS_PER_TASK:=1}
 
 julia --project -e 'using Pkg; Pkg.instantiate(); Pkg.build()'
 julia --project -e 'using Pkg; Pkg.precompile()'
