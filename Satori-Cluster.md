@@ -6,7 +6,7 @@ ClimateMachine.jl on Satori. If you run into troubles or have questions contact 
 ## Installing ClimateMachine.jl on Satori
 
 ```sh
-export HOME2 = /nobackup/users/`whoami`
+export HOME2=/nobackup/users/`whoami`
 cd ${HOME2}
 git clone https://github.com/CliMA/ClimateMachine.jl ClimateMachine
 ```
@@ -60,7 +60,7 @@ export JULIA_DEPOT_PATH=${HOME2}/julia_depot
 export JULIA_MPI_BINARY=system
 export JULIA_CUDA_USE_BINARYBUILDER=false
 
-export JULIA_NUM_THREADS=${SLURM_CPUS_PER_TASK}
+export JULIA_NUM_THREADS=${SLURM_CPUS_PER_TASK:=1}
 
 julia -e 'using Pkg; pkg"instantiate"; pkg"build MPI"'
 julia -e 'using Pkg; pkg"precompile"'
