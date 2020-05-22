@@ -121,7 +121,7 @@ module load julia/1.3
 ## Sample `sbatch` scripts
 
 ### CPU only
-```
+```sh
 #!/bin/bash
 
 #SBATCH --nodes=1          # number of nodes
@@ -147,7 +147,7 @@ If starting multiple jobs, then move the instantiate/build/precompile to a separ
 
 ### GPU
 
-```
+```sh
 #!/bin/bash                                                                                                                    
 
 #SBATCH --nodes=1
