@@ -78,8 +78,8 @@ echo ''
 set -euo pipefail 
 
 # Set up environment for ClimateMachine run
-module load julia/1.3.0 
-module load cuda/10.0 openmpi/4.0.1_cuda-10.0 cmake/3.10.2
+module purge
+module load julia/1.3.1 hdf5/1.10.1 netcdf-c/4.6.1 cuda/10.0 openmpi/4.0.3_cuda-10.0 # CUDA-aware MPI
 
 # Run climate model
 julia --project=$CLIMA_HOME -e 'using Pkg; Pkg.instantiate(); Pkg.API.precompile()'
