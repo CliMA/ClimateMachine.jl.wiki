@@ -32,5 +32,5 @@ Our shell scripts tie together ``ClimateMachine.jl`` and ``VizCLIMA.jl`` for an 
 - *Please contribute with your own notebooks to VizCLIMA!*
 
 # Interactive Visualization
-- There are various third party software packages that enables instant 3D interacive visualization, slicing and animations of our data. Examples include [VisIt](https://visitusers.org/index.php?title=Main_Page) and [ParaView](https://www.paraview.org). 
+- There are various third party software packages that enable instant 3D interactive visualization, slicing and animations of our data (NetCDF format by default), as well as conversion to other data formats. Examples include [VisIt](https://visitusers.org/index.php?title=Main_Page) and [ParaView](https://www.paraview.org). [Panoply](https://www.giss.nasa.gov/tools/panoply/) is especially useful for summarizing geospatial information of the global geospatial data. 
 
