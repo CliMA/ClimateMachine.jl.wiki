@@ -94,7 +94,7 @@ function directory_structure {
   CLIMA_LOG=$1'/log'
   CLIMA_ANALYSIS=$1'/analysis'
 
-  # Create directoy structure
+  # Create directory structure
   rm -rf $1 # delete old output if present
   mkdir $1
   mkdir $CLIMA_RESTART
