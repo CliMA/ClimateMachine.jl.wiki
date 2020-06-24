@@ -1,6 +1,6 @@
 Below we provide example SLURM shell scripts that tie together ``ClimateMachine.jl`` and ``VizCLIMA.jl`` for an end-to-end analysis pipeline.
 
-# Run model and produce plots from VisCLIMA jl scripts
+# Run model and plot output from VisCLIMA.jl scripts
 Demonstrates:
 - environment setup for a GPU run on Caltech's HPC Cluster
 - running ClimateMachine and its visualization with a VizCLIMA script
@@ -37,14 +37,14 @@ CLIMA_ANALYSIS=$CLIMA_OUTPUT'/analysis'
 VIZCLIMA_LITERATE=$VIZCLIMA_HOME'/src/utils/make_literate.jl'
 VIZCLIMA_SCRIPT=$VIZCLIMA_HOME'/src/scripts/'$PPSCRIPT
 
-# Create directoy structure
+# Create directory structure
 mkdir $CLIMA_OUTPUT
 mkdir $CLIMA_RESTART
 rm -rf $CLIMA_NETCDF # delete old data if present
 mkdir $CLIMA_NETCDF
 mkdir $CLIMA_ANALYSIS
 
-# Make a copy of the originla runfile for reference
+# Make a copy of the original runfile for reference
 cp $CLIMA_RUNFILE $CLIMA_RESTART
 
 echo 'Running '$CLIMA_RUNFILE''
@@ -71,7 +71,7 @@ julia --project=$VIZCLIMA_HOME -e 'using Pkg; Pkg.instantiate(); Pkg.API.precomp
 julia --project=$VIZCLIMA_HOME $VIZCLIMA_LITERATE --input-file $VIZCLIMA_SCRIPT --output-dir $CLIMA_ANALYSIS 
 ```
 
-# Run experiment that sweeps over select parameters 
+# Multi-run experiment that sweeps over select parameters and VizCLIMA.jl visualization
 Demonstrates:
 - environment setup for a CPU, e.g. on your Mac 
 - perform multiple runs using ClimateMachine and compare their output with a VizCLIMA script using one command line
@@ -220,7 +220,7 @@ set -euo pipefail
 # Import helper functions for this script
 source ./helper_mod.sh
 
-# User envirnoment setup
+# User environment setup
 RUNNAME='your_run_name'
 
 # Change if CLIMA and VizCLIMA not saved in $HOME
