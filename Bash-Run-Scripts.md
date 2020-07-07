@@ -73,14 +73,12 @@ julia --project=$VIZCLIMA_HOME $VIZCLIMA_LITERATE --input-file $VIZCLIMA_SCRIPT 
 
 # Multi-run experiment that sweeps over select parameters and VizCLIMA.jl visualization
 Demonstrates:
-- environment setup for a CPU, e.g. on your Mac 
-- perform multiple runs using ClimateMachine and compare their output with a VizCLIMA script using one command line
+- performing multiple runs using ClimateMachine and comparing their output with a VizCLIMA script using one command line
 - logging performance information
-
 
 ## Step-by step:
 1. download ClimateMachine.jl and VizCLIMA.jl, e.g. into your ```$HOME``` directory
-2. Save the following script with helper functions, e.g. as ```helper_mod.sh```,  into ClimateMachine.jl:
+2. Save the following script with helper functions, e.g. as ```helper_mod.sh```,  in the ```ClimateMachine.jl``` directory:
 
 ```
 #!/bin/bash
@@ -103,7 +101,7 @@ function directory_structure {
   mkdir $CLIMA_LOG
 
   PERF_LOGFILE=$CLIMA_LOG'/experiments_performance_log'
-  printf "%-70s %-20s %-15s %-10s %-10s %-10s %-10s %-10s %-10s %-10s %-10s %-150s \n" "driver" "sim date" "wall time" "sim days" "res_h" "res_v" "dom_height" "CFL" "FT" "GPU" "Mem" "solver details">> $PERF_LOGFILE
+  printf "%-70s %-20s %-15s %-10s %-10s %-10s %-10s %-10s %-10s %-10s %-10s %-150s \n" "driver" "sim_date" "wall_time" "sim_days" "res_h" "res_v" "dom_height" "CFL" "FT" "GPU" "Mem" "solver_details">> $PERF_LOGFILE
 }
 
 function write_into_runfile_from_list {
@@ -209,13 +207,28 @@ function get_peak_rss {
 ΔT_y FT(80) n_days 2 
 ```
 
-4. Wet up your pipeline bash runscript, e.g. as ```pipeline_logging.sh```, in the ClimateMachine.jl directory, and customise your run name, choose which experiment to use (e.g. ```heldsuarez.jl```) and which VizCLIMA script to use (e.g. ```dry_gcm_sensitivity.jl```)
+4. Setup your pipeline bash runscript, e.g. as ```pipeline_logging.sh```, in the ClimateMachine.jl directory, and customize your run name, choose which experiment to use (e.g. ```heldsuarez.jl```) and which VizCLIMA script to use (e.g. ```dry_gcm_sensitivity.jl```)
 
 ```
 #!/bin/bash
+#SBATCH --nodes=1
+#SBATCH --job-name=hs_sweep
+#SBARCH --qos=debug
+#SBATCH --time=4:00:00
+#SBATCH --gres=gpu:1
+#SBATCH --tasks-per-node=1
+#SBATCH --output=slurmlog.out
 
-# Kill the job if anything fails
-set -euo pipefail
+
+set -euo pipefail # kill the job at the first error
+set -x # echo script
+
+module purge;
+module load julia/1.4.2 hdf5/1.10.1 netcdf-c/4.6.1 cuda/10.0 openmpi/4.0.3_cuda-10.0 
+
+export JULIA_NUM_THREADS=${SLURM_CPUS_PER_TASK:=1}
+export JULIA_MPI_BINARY=system
+export JULIA_CUDA_USE_BINARYBUILDER=false
 
 # Import helper functions for this script
 source ./helper_mod.sh
@@ -238,13 +251,13 @@ VIZCLIMA_SCRIPT=$VIZCLIMA_HOME'/src/scripts/dry_gcm_sensitivity.jl'
 # Define a parameter file for experiment
 EXP_PARAM_FILE=$CLIMA_HOME'/exp_parameters'
 
-# Prepare directories and julia packages
+# Prepare directories and import Julia packages
 directory_structure $CLIMA_OUTPUT
 
 julia --project=$CLIMA_HOME -e 'using Pkg; Pkg.instantiate()'
 
-# run each experiment listed in EXP_PARAM_FILE
-while read -r line
+# Run each experiment listed in EXP_PARAM_FILE
+while read -u3 -r line
 do
   # Prepare runfile with user-selected parameters
   write_into_runfile_from_list "${line}" "$RUNNAME" "$EXPERIMENT" CLIMA_RUNFILE
@@ -255,11 +268,12 @@ do
 
   echo $t_start': Running '$CLIMA_RUNFILE', storing output at '$CLIMA_OUTPUT
   julia --project=$CLIMA_HOME -e 'using Pkg; Pkg.API.precompile()'
-  julia --project=$CLIMA_HOME $CLIMA_RUNFILE --diagnostics 2000steps --monitor-courant-numbers 2000steps --output-dir $CLIMA_NETCDF --checkpoint-at-end --checkpoint-dir $CLIMA_RESTART &
+  mpirun julia --project=$CLIMA_HOME $CLIMA_RUNFILE --diagnostics 1000steps --monitor-courant-numbers 1000steps --output-dir $CLIMA_NETCDF --checkpoint-at-end --checkpoint-dir $CLIMA_RESTART &
 
   # Get peak memory usage
-  pid=$!
-  peak_rss="$(get_peak_rss "$pid")"
+  #pid=$!
+  #peak_rss="$(get_peak_rss "$pid")"; # slows down the simulation, so unused by default
+  peak_rss="switched off"  
 
   # Get wall time
   t_end=$(date +%s);
@@ -267,9 +281,14 @@ do
 
   # Write performance log file
   write_into_perf_log_file $PERF_LOGFILE $CLIMA_RUNFILE $t_date $t_diff $peak_rss
+  
+  sleep 2 # needed by the mpi 
   mv $CLIMA_RUNFILE $CLIMA_LOG
 
-done < $EXP_PARAM_FILE;
+done 3< $EXP_PARAM_FILE;
+
+# Move the slurm logfile defined in the header above
+mv slurmlog.out $CLIMA_LOG
 
 # This modifies the VIZCLIMA_SCRIPT for this experiment
 VIZCLIMA_SCRIPT_BN=$(basename "$VIZCLIMA_SCRIPT")
@@ -286,16 +305,22 @@ VIZCLIMA_LITERATE=$VIZCLIMA_HOME'/src/utils/make_literate.jl'
 julia --project=$VIZCLIMA_HOME $VIZCLIMA_LITERATE --input-file $CLIMA_ANALYSIS/$VIZCLIMA_SCRIPT_BN --output-dir $CLIMA_ANALYSIS
 
 mv ${VIZCLIMA_SCRIPT_BN%.jl}.ipynb $CLIMA_ANALYSIS
+
+
 ```
 
 5. Ensure write permissions are set ```chmod 775 pipeline_logging.sh```
 
-6. Run the experiment sweep ```./pipeline_logging.sh```
+6. Get a GPU node ```srun --pty -t 02:00:00 -n 1 -N 1 --gres gpu:1 /bin/bash -l```
+
+7. ```unset SLURM_STEP_ID``` (for Julia MPI)
+
+8. Run the experiment sweep ```sbatch pipeline_logging.sh```
 
 ## Output
 
-Running the ```./pipeline_logging.sh``` script above will run the ClimateMachine and generate an ```output/your_run_name``` directory with the following subdirectories:
+Running the ```pipeline_logging.sh``` script above will run the ClimateMachine and generate an ```output/your_run_name``` directory with the following subdirectories:
 1. **```analysis```**: contains a copy of the VizCLIMA script (e.g., ```dry_gcm_sensitivity.jl```), its Jupyter Notebook and any saved plots
-2. **```log```**: contains ```experiments_performance_log``` with info on experiment setup, time/memory usage, resolution, solver details and other tracked parameters for each run. These can be modified in the ```helper_mod.sh``` file. This directory also contains copies of  the experiment run files for each run (e.g. ```heldsuarez_your_run_name_ΔT_y_FT70_n_days_1.jl``` and ```heldsuarez_your_run_name_ΔT_y_FT80_n_days_2.jl```)
+2. **```log```**: contains ```experiments_performance_log``` with info on experiment setup, time/memory usage, resolution, solver details and other tracked parameters for each run. These can be modified in the ```helper_mod.sh``` file. This directory also contains copies of  the experiment run files for each run (e.g. ```heldsuarez_your_run_name_ΔT_y_FT70_n_days_1.jl``` and ```heldsuarez_your_run_name_ΔT_y_FT80_n_days_2.jl```), and the ```slurmlog.out``` file dumping all log and error messages. 
 3. **```netcdf```**: contains output files, e.g. ```your_run_name_ΔT_y_FT70_n_days_1_AtmosGCMDefault_...nc``` and ```your_run_name_ΔT_y_FT80_n_days_2_AtmosGCMDefault_...nc``` ``` 
 4. **```restart```**: contains ```.jld2``` files for restart
