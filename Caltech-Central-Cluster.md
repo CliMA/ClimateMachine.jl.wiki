@@ -171,3 +171,7 @@ julia --project -e 'using Pkg; Pkg.instantiate(); Pkg.build()'
 julia --project -e 'using Pkg; Pkg.precompile()'
 mpiexec julia --project myscript.jl
 ```
+
+## Stuff to be aware of
+
+* Some modules (notably openmpi and netcdf) can get messed up if you load them on the login node beforehand submitting the job. The solution seems to be doing `module purge` before loading modules on the worker node.
