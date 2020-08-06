@@ -101,9 +101,13 @@ Now you can run `sshhpc` which will start up a background ssh session, prompting
 
 To get an interactive session with a GPU for 2 hours
 ```
+salloc -t 02:00:00 -n 1 -N 1 --gres=gpu:1
+```
+You can alternatively use
+```
 srun --pty -t 02:00:00 -n 1 -N 1 --gres gpu:1 /bin/bash -l
 ```
-Once the session has started, you should
+but once the session has started, you should
 ```
 unset SLURM_STEP_ID
 ```
@@ -112,9 +116,17 @@ if using Julia with MPI.
 Note that you need Julia 1.3 or higher. 
 v1.4.2 is currently the highest supported version. 
 
-You can:
+You can
 ```
 module load julia/1.4.2
+```
+To use (CUDA-aware) MPI
+```
+module load cuda/10.0 openmpi/4.0.3_cuda-10.0
+```
+Then rebuild MPI.jl
+```
+julia --project -e 'ENV["JULIA_MPI_BINARY"]="system"; using Pkg; Pkg.build("MPI"; verbose=true)'
 ```
 
 ## Sample `sbatch` scripts
