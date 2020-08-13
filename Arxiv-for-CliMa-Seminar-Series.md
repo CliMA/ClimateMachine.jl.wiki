@@ -1,7 +1,7 @@
 Arxiving meeting minutes, slides, and recordings:
 
-Kernel Abstractions
+[2020/07/23 - Kernel Abstractions](https://github.com/CliMA/ClimateMachine.jl/wiki/2020-07-23-Kernel-Abstractions)
 
-Coupling
+[2020 08 06 - Coupling](https://github.com/CliMA/ClimateMachine.jl/wiki/2020-08-06-Coupling)
 
-Profiling
+[2020 08 13 Profiling](https://github.com/CliMA/ClimateMachine.jl/wiki/2020-08-13-Profiling)
