@@ -129,6 +129,15 @@ Then rebuild MPI.jl
 julia --project -e 'ENV["JULIA_MPI_BINARY"]="system"; using Pkg; Pkg.build("MPI"; verbose=true)'
 ```
 
+## Reserved node
+
+We have one reserved node with 4 GPUs on the cluster, which is accessible to all members of the group by adding
+```
+--reservation=clima
+```
+to your `srun` or `sbatch` command. This is intended for interactive development and short tests: please don't use this for long batch jobs.
+
+
 ## Sample `sbatch` scripts
 
 ### CPU only
