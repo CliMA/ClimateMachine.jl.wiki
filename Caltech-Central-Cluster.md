@@ -113,12 +113,11 @@ unset SLURM_STEP_ID
 ```
 if using Julia with MPI.
 
-Note that you need Julia 1.3 or higher. 
-v1.4.2 is currently the highest supported version. 
+Note that you need Julia 1.5.2 is the currently supported version. 
 
 You can
 ```
-module load julia/1.4.2
+module load julia/1.5.2
 ```
 To use (CUDA-aware) MPI
 ```
@@ -153,7 +152,7 @@ set -euo pipefail # kill the job if anything fails
 set -x # echo script
 
 module purge
-module load julia/1.4.2 hdf5/1.10.1 netcdf-c/4.6.1 openmpi/4.0.1
+module load julia/1.5.2 hdf5/1.10.1 netcdf-c/4.6.1 openmpi/4.0.1
 
 export JULIA_NUM_THREADS=${SLURM_CPUS_PER_TASK:=1}
 export JULIA_MPI_BINARY=system
@@ -184,7 +183,7 @@ set -euo pipefail # kill the job if anything fails
 set -x # echo script
 
 module purge
-module load julia/1.4.2 hdf5/1.10.1 netcdf-c/4.6.1 cuda/10.0 openmpi/4.0.3_cuda-10.0 # CUDA-aware MPI
+module load julia/1.5.2 hdf5/1.10.1 netcdf-c/4.6.1 cuda/10.0 openmpi/4.0.3_cuda-10.0 # CUDA-aware MPI
 
 export JULIA_NUM_THREADS=${SLURM_CPUS_PER_TASK:=1}
 export JULIA_MPI_BINARY=system
