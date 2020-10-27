@@ -29,7 +29,7 @@ Julia comes with a built-in package manager (known as Pkg). At the REPL you can 
 ## Getting help
 
 - the #julia-primer channel on CliMA Slack
-- https://discourse.julialang.org/ / JuliaLang Slack (https://slackinvite.julialang.org/)
+- https://discourse.julialang.org/ / JuliaLang Slack (https://julialang.org/slack/)
 
 # Workflow tips
 
