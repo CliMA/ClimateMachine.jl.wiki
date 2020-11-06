@@ -164,7 +164,7 @@ julia --project -e 'using Pkg; Pkg.precompile()'
 mpiexec julia --project myscript.jl
 ```
 
-The `ClimateMachine` is CUDA-enabled and will use GPU(s) if available. To run on the CPU, set this environment variable: `set CLIMATEMACHINE_SETTINGS_DISABLE_GPU=true`.
+The `ClimateMachine` is CUDA-enabled and will use GPU(s) if available. To run on the CPU, set this environment variable: ` CLIMATEMACHINE_SETTINGS_DISABLE_GPU=true`.
 
 If starting multiple jobs, then move the instantiate/build/precompile to a separate job, and add the other jobs as dependencies by passing the `--dependency=afterok:<jobid>` argument to `sbatch`.
 
