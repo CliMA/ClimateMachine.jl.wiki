@@ -121,7 +121,7 @@ module load julia/1.5.2
 ```
 To use (CUDA-aware) MPI
 ```
-module load cuda/10.0 openmpi/4.0.3_cuda-10.0
+module load cuda/10.2 openmpi/4.0.4_cuda-10.2
 ```
 Then rebuild MPI.jl
 ```
