@@ -14,7 +14,7 @@ Doc builds run with tutorial generation disabled to limit the doc build / turnar
 * Buildkite - Runs on `bors try` and `bors merge` on Caltech's central cluster.  
 Progress of triggered build pipelines can be monitored at https://buildkite.com/clima/climatemachine-docs.
 `bors try` runs will build tutorials in parallel in addition to API documentation after the tutorial assets are rendered.
-The built preview for `bors try` runs are pushed to the same preview url as the PR preview URL.  `bors merge` will build the docs but not update the PR preview.  After the PR is merged through bors the docs are re-built on the master branch which updates the project `dev` documentation assets.
+The built preview for `bors try` runs are pushed to the same preview URL as the PR preview URL.  `bors merge` will build the docs but not update the PR preview.  After the PR is merged through bors the docs are re-built on the master branch which updates the project `dev` documentation assets.
 
 After a PR is closed another GithubAction is triggered to delete the generated PR preview assets.
 This prevents the accumulation of stale documentation build assets over time in the project repository git history.
