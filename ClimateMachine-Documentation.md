@@ -16,5 +16,9 @@ Progress of triggered build pipelines can be monitored at https://buildkite.com/
 `bors try` runs will build tutorials in parallel in addition to API documentation after the tutorial assets are rendered.
 The built preview for `bors try` runs are pushed to the same preview url as the PR preview URL.
 
+After a PR is closed another GithubAction is triggered to delete the generated PR preview assets.
+This prevents the accumulation of stale documentation build assets over time in the project repository git history.
 
+Github Action build definition: https://github.com/CliMA/ClimateMachine.jl/blob/master/.github/workflows/Documenter.yaml
+Buildkite build definition: https://github.com/CliMA/ClimateMachine.jl/blob/master/.buildkite/docs-pipeline.yml
 
