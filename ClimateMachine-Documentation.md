@@ -6,7 +6,7 @@ to convert markdown + extensions markup to html.
 Previews for PR's can be viewed at: `https://clima.github.io/ClimateMachine.jl/previews/PR<number>`
 ## Infrastructure
 
-ClimateMachine.jl uses two different systems to build documentation and upload preview previews for PR's:
+ClimateMachine.jl uses two different systems to build documentation and upload documentation previews for PR's:
 
 * GithubActions - Runs every pushed commit, every commit will kill any previously running stale builds.
 Doc builds run with tutorial generation disabled to limit the doc build / turnaround times.
