@@ -3,6 +3,9 @@
 ClimateMachine.jl uses [Documenter.jl](https://juliadocs.github.io/Documenter.jl/stable/) 
 to convert markdown + extensions markup to html.
 
+[Literate.jl](https://fredrikekre.github.io/Literate.jl/v2/) is used for generating markdown and rendered plot images for tutorials to be included
+with the Documenter.jl build.
+
 Previews for PR's can be viewed at: `https://clima.github.io/ClimateMachine.jl/previews/PR<number>`
 ## Infrastructure
 
