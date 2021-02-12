@@ -8,7 +8,7 @@ with the Documenter.jl build.
 
 ### Previewing Local Documentation Builds
 
-HTML assets are rendered in `docs/src/generated/` sub directory and can be opened locally with a webbrowser.
+HTML assets are rendered in `docs/src/generated/` sub directory and can be opened locally with a compatible modern webbrowser.
 
 ### Previewing Deployed Documentation Builds
 
