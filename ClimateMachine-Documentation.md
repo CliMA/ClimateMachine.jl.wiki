@@ -6,7 +6,11 @@ to convert markdown + extensions markup to html.
 [Literate.jl](https://fredrikekre.github.io/Literate.jl/v2/) is used for generating markdown and rendered plot images for tutorials to be included
 with the Documenter.jl build.
 
-### Previewing Documentation Builds
+### Previewing Local Documentation Builds
+
+HTML assets are rendered in `docs/src/generated/` sub directory and can be opened locally with a webbrowser.
+
+### Previewing Deployed Documentation Builds
 
 Previews for PR's can be viewed at: `https://clima.github.io/ClimateMachine.jl/previews/PR<number>`
 
