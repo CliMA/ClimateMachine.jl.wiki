@@ -70,16 +70,13 @@ Unfortunately, the HPC cluster doesn't support passwordless login via public/pri
 #! /usr/bin/env bash
 set -euo pipefail
 
-export DISPLAY=dummy
 export SSH_ASKPASS=~/bin/sshhpc-password
+export SSH_ASKPASS_REQUIRE=prefer
 export HPCPASS=`lpass show --color=never --password caltech.edu` # or whatever query string you use
 
 rm -f ~/.nextprompt
 
-# for macOS
-/usr/local/opt/util-linux/bin/setsid ssh login.hpc.caltech.edu -fN
-# for Linux
-#setsid ssh hpc.caltech.edu -fN
+ssh login.hpc.caltech.edu -fN
 ```
 
   - `~/bin/sshhpc-password`:
